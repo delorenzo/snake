@@ -170,8 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function growSnake() {
-        console.log("Before:")
-        console.log(snake);
         let new_y, new_x;
         let head = snake[0];
         if (snake.length == 1) {
@@ -198,10 +196,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     break;
             }
         } else {
-            snake.push({x: last.x, y: last.y});
+            let last = snake.pop();
+            snake.push(last);
+            snake.push(last);
         }
-        console.log("After:")
-        console.log(snake);
     }
 
     function gameOver() {
